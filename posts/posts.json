@@ -1,0 +1,16 @@
+[
+  {
+    "id": "post1",
+    "title": "Selamat Datang di Website Resmi Pondok Tuma'ninah Yasin",
+    "date": "2025-09-20",
+    "content": "Kami menyambut Anda di website resmi pondok. Di sini Anda bisa mendapatkan informasi terbaru dan menyalurkan donasi untuk mendukung kegiatan belajar mengajar.",
+    "content_html": "<p>Kami menyambut Anda di website resmi pondok. Di sini Anda bisa mendapatkan informasi terbaru dan menyalurkan donasi untuk mendukung kegiatan belajar mengajar.</p>"
+  },
+  {
+    "id": "post2",
+    "title": "Program Beasiswa Santri",
+    "date": "2025-09-15",
+    "content": "Pondok membuka program beasiswa untuk santri berprestasi. Hubungi admin untuk informasi lebih lanjut.",
+    "content_html": "<p>Pondok membuka program beasiswa untuk santri berprestasi. Hubungi admin untuk informasi lebih lanjut.</p>"
+  }
+]

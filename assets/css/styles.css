@@ -1,0 +1,402 @@
+/* =================================================================
+   WEBDONASI REDESIGN - Terinspirasi oleh Al-Muhsin
+   ================================================================= */
+
+/* 1. Import Font & Definisikan Variabel */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Lato:wght@400;700&display=swap');
+
+:root {
+  --primary-green: #0A5C36; /* Hijau Tua */
+  --accent-gold: #D4A216;   /* Emas */
+  --bg-light: #f8f9fa;      /* Abu-abu Sangat Muda */
+  --text-dark: #333333;
+  --text-light: #ffffff;
+  --border-color: #dee2e6;
+  --container-width: 1140px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+  --border-radius: 8px;
+}
+
+/* 2. Reset & Gaya Dasar Body */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-dark);
+  background-color: var(--bg-light);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  color: var(--primary-green);
+  margin-bottom: 0.75rem;
+}
+
+a {
+  color: var(--primary-green);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--accent-gold);
+}
+
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 3. Header & Navigasi */
+.site-header {
+  background-color: #fff;
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: var(--shadow-md);
+  border-bottom: 3px solid var(--primary-green);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo a {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-green);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.main-nav a {
+  font-weight: 700;
+  padding: 0.5rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.main-nav a:hover, .main-nav a.active {
+  border-bottom-color: var(--accent-gold);
+}
+
+/* Tombol Donasi di Header */
+.btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--border-radius);
+  font-weight: 700;
+  text-align: center;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.btn-donasi {
+  background-color: var(--accent-gold);
+  color: var(--text-light);
+  border: 2px solid var(--accent-gold);
+}
+
+.btn-donasi:hover {
+  background-color: #fff;
+  color: var(--accent-gold);
+}
+
+/* 4. Hero Section (Halaman Depan) */
+.hero {
+  /* Background is set inline by index.php. To customize, place an image at assets/uploads/hero.jpg
+     or edit index.php to point to a different path. The CSS fallback here uses a placeholder. */
+  background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://via.placeholder.com/1920x600');
+  background-size: cover;
+  background-position: center;
+  padding: 100px 0;
+  text-align: center;
+  color: var(--text-light);
+}
+.hero h1 {
+  font-size: 3rem;
+  color: var(--text-light);
+  margin-bottom: 1rem;
+}
+.hero p {
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 5. Seksi Konten & Judul */
+.content-section {
+  padding: 60px 0;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  position: relative;
+}
+.section-title::after {
+  content: '';
+  width: 80px;
+  height: 4px;
+  background: var(--accent-gold);
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 6. Sistem Kartu (Card System) untuk Program & Berita */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background: #fff;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.card-image {
+  height: 200px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 20px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+.card-title a {
+  color: var(--primary-green);
+}
+.card-title a:hover {
+  color: var(--accent-gold);
+}
+
+.card-text {
+  flex-grow: 1;
+  margin-bottom: 15px;
+}
+
+.card-progress {
+  margin-bottom: 15px;
+}
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background: #eee;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.progress-bar-inner {
+  height: 100%;
+  background: var(--primary-green);
+}
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9em;
+  margin-top: 5px;
+}
+
+.card-footer {
+  margin-top: auto;
+}
+
+/* 7. Footer */
+.site-footer {
+  background-color: var(--primary-green);
+  color: rgba(255,255,255,0.8);
+  padding: 40px 0;
+  margin-top: 40px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+.footer-widget h4 {
+  color: var(--text-light);
+  margin-bottom: 15px;
+}
+.footer-widget p, .footer-widget ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-widget a {
+  color: rgba(255,255,255,0.8);
+}
+.footer-widget a:hover {
+  color: var(--accent-gold);
+}
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+/* 8. Gaya Halaman Konten & Formulir */
+.page-content {
+  background: #fff;
+  padding: 30px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  max-width: 800px; /* Agar teks tidak terlalu lebar */
+  margin: 0 auto;
+  text-align: justify; /* INI BARIS YANG DITAMBAHKAN */
+}
+.page-content h3 {
+  color: var(--primary-green);
+  margin-top: 1.5rem;
+}
+.page-content ul {
+  list-style-position: inside;
+  padding-left: 1rem;
+}
+
+/* Styling untuk form (kontak, login, dll) */
+.form-container {
+  background: #fff;
+  padding: 30px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  max-width: 600px;
+  margin: 0 auto;
+}
+.form-container label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.form-container input[type="text"],
+.form-container input[type="email"],
+.form-container input[type="number"],
+.form-container input[type="password"],
+.form-container textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  margin-bottom: 15px;
+}
+.form-container .btn {
+  width: 100%;
+}
+
+/* Styling untuk tabel di laporan */
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 25px 0;
+  font-size: 0.9em;
+  box-shadow: var(--shadow-sm);
+  background: #fff;
+}
+.styled-table thead tr {
+  background-color: var(--primary-green);
+  color: #ffffff;
+  text-align: left;
+}
+.styled-table th,
+.styled-table td {
+  padding: 12px 15px;
+}
+.styled-table tbody tr {
+  border-bottom: 1px solid var(--border-color);
+}
+.styled-table tbody tr:nth-of-type(even) {
+  background-color: var(--bg-light);
+}
+.styled-table tbody tr:last-of-type {
+  border-bottom: 2px solid var(--primary-green);
+}
+
+/* Styling untuk Testimoni */
+.testimonial-card {
+  background: #fff;
+  padding: 25px;
+  border-left: 5px solid var(--accent-gold);
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+  border-radius: 0 var(--border-radius) var(--border-radius) 0;
+}
+.testimonial-card p {
+  margin-bottom: 10px;
+  font-style: italic;
+}
+.testimonial-card footer {
+  font-weight: 700;
+  color: var(--primary-green);
+}
+
+/* 9. Gaya untuk Galeri */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.gallery-item {
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+.gallery-item img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+.gallery-item .caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  padding: 10px;
+  text-align: center;
+  font-size: 0.9em;
+}
